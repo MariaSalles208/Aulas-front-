@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Listagem dos Municipios </h2>
+    <select id="select-estado">
+        <option value="">Selecione um estado...</option>
+            <option value="SP">São Paulo</option>
+                <option value="RJ">Rio De Janeiro</option>
+                    <option value="MG">Minas Gerais</option>
+                        <option value="PR">Paraná</option>
+    </select>
+    <br>
+    <select id="select-cidade" disabled>
+        <option value="">Selecione um estado primeiro</option>
+    </select>
+    <script>
+        //Buscar o ID de cada Select 
+        const selectEstado = document.getElementById('select-estado')
+         const selectCidade = document.getElementById('select-cidade')
+
+         //Evento de monitorar a alteração do item selecionado 
+         //o aync indica que sera agurdado o retorno da API 
+         selectEstado.addEventListener('change',async (event) =>{
+            //Recuperra qual o Estado foi selecionado 
+            //o 'event' tem os dados de quem chamou o evento 'change'
+            //target é o option
+            const sigla = event.target.value
+            if (!sigla){
+                selectCidade.disable = true;
+                //retornar o ption original do select das cidades 
+            selectCidade.innerHTML =  '<option value="" > Selecione um estado primeiro</option>'
+        return // cancela o restante do evento e finaliza 
+                    }
+                    //Limpar o select das cidades 
+                    selectCidade.innerHTML ='';
+
+                    //Manter o select das cidades desabilitado 
+                    selectCidade.disable =  true;
+                    //Altera o texto para indicar que esta buscando 
+                    selectCidade.innerHTML = '<option value="" >Carregando...</option>';
+
+                    try {
+                        const url = `https://servicodados.ibge.gov.br/api/v1/localidades/estados/${sigla}/municipios`
+                        //Conectar na URL usando o fetch
+                        const resposta = await fetch(url)
+
+                        //Testar a resposta, se não dor código 200 - ok (Sucesso)
+                        if(!resposta.ok){
+                            //Lança o erro e finaliza  v  
+                            
+                        }
+
+                    } catch (error) {
+                        
+                    }
+         })
+    </script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Busca de Endereço por CEP</title>
+</head>
+<link rel="stylesheet" href="estilo.css">
+<body>
+    <h2>Busca de Endereço por CEP</h2>
+
+    <input type="text" id="input-cep" placeholder="Digite o CEP">
+    <button id="btn-buscar">Buscar</button>
+
+    <br><br>
+
+    <select id="select-logradouro" disabled>
+        <option value="">Buscando...</option>
+    </select>
+
+    <br>
+
+    <select id="select-bairro" disabled>
+        <option value="">Buscando...</option>
+    </select>
+
+    <br>
+
+    <select id="select-cidade" disabled>
+        <option value="">Buscando...</option>
+    </select>
+
+    <br>
+
+    <select id="select-estado" disabled>
+        <option value="">Buscando...</option>
+    </select>
+
+    <script>
+        //Buscar os IDs dos elementos
+        const inputCep = document.getElementById('input-cep')
+        const btnBuscar = document.getElementById('btn-buscar')
+
+        const selectLogradouro = document.getElementById('select-logradouro')
+        const selectBairro = document.getElementById('select-bairro')
+        const selectCidade = document.getElementById('select-cidade')
+        const selectEstado = document.getElementById('select-estado')
+
+        //Evento do botão buscar
+        //O async indica que será aguardado o retorno da API
+        btnBuscar.addEventListener('click', async () => {
+            const cep = inputCep.value
+
+            if(!cep){
+                alert('Digite um CEP!')
+                return
+            }
+
+            //Altera o texto dos selects para mostarar que está buscando
+            selectLogradouro.innerHTML = '<option value="">Carregando...</option>'
+            selectBairro.innerHTML = '<option value="">Carregando...</option>'
+            selectCidade.innerHTML = '<option value="">Carregando...</option>'
+            selectEstado.innerHTML = '<option value="">Carregando...</option>'
+
+            selectLogradouro.disabled = true
+            selectBairro.disabled = true
+            selectCidade.disabled = true
+            selectEstado.disabled = true
+
+            try{
+                const url = `https://viacep.com.br/ws/${cep}/json/`
+                //Conecta na URL usando o fetch
+                const resposta = await fetch(url)
+
+                
+                if(!resposta.ok){
+                    
+                    throw new Error(`Erro: ${resposta.status}`)
+                }
+
+                //Converte a respsota para Json
+                const respJson = await resposta.json()
+
+                if(respJson.erro){
+                    alert('CEP não encontrado!')
+                    return
+                }
+
+                
+                selectLogradouro.innerHTML = '';
+                const optionLogradouro = document.createElement('option')
+                optionLogradouro.value = respJson.logradouro
+                optionLogradouro.textContent = respJson.logradouro
+                selectLogradouro.appendChild(optionLogradouro)
+                selectLogradouro.disabled = false
+
+                //Limpar e preenche o select do bairro
+                selectBairro.innerHTML = '';
+                const optionBairro = document.createElement('option')
+                optionBairro.value = respJson.bairro
+                optionBairro.textContent = respJson.bairro
+                selectBairro.appendChild(optionBairro)
+                selectBairro.disabled = false
+
+                //Limpa e preenche o select da cidade
+                selectCidade.innerHTML = '';
+                const optionCidade = document.createElement('option')
+                optionCidade.value = respJson.localidade
+                optionCidade.textContent = respJson.localidade
+                selectCidade.appendChild(optionCidade)
+                selectCidade.disabled = false
+
+                //Limpa e preenche o select do estado
+                selectEstado.innerHTML = '';
+                const optionEstado = document.createElement('option')
+                optionEstado.value = respJson.uf
+                optionEstado.textContent = respJson.uf
+                selectEstado.appendChild(optionEstado)
+                selectEstado.disabled = false
+
+            }catch(error){
+                console.error("Erro: ", error)
+                selectLogradouro.innerHTML = '<option value="">Erro ao carregar</option>'
+                selectBairro.innerHTML = '<option value="">Erro ao carregar</option>'
+                selectCidade.innerHTML = '<option value="">Erro ao carregar</option>'
+                selectEstado.innerHTML = '<option value="">Erro ao carregar</option>'
+            }
+        })
+    </script>
+
+</body>
+</html>

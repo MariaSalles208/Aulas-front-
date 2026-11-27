@@ -1,0 +1,45 @@
+/* Muda a cor de fundo da página e a fonte padrão */
+body {
+    background-color: #0c3b6b;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+/*Estiliza o título principal */
+h2 {
+    color: #c6d1dd;
+}
+
+/* Estiliza o campo de digitar o CEP */
+#input-cep {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+/* Estiliza o botão de buscar */
+#btn-buscar {
+    padding: 8px 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* Efeito ao passar o mouse por cima do botão */
+#btn-buscar:hover {
+    background-color: #0056b3;
+}
+
+/* Estiliza todas as caixas de seleção (selects) */
+select {
+    width: 250px;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: white;
+}

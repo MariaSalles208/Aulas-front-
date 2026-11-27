@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+ <html lang="pt-BR">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban Drag and Drop</title>
+    <style>
+        .divKanban{
+            display: flex;
+            gap: 20px;
+        }
+        .colunas{
+            flex: 1;
+            background-color: #DDD;
+            border-radius: 15px;
+            padding: 15px;
+            min-height: 250px;
+        }
+        .card{
+            background-color: white;
+            border: 1px solid  #999;
+            border-radius: 5px;
+            padding: 10px;
+            margin-bottom: 8px;
+            cursor: grab;
+        }
+        /* Inicia o drag (arrastar) */
+        .draffing{
+            opacity: 0.5;
+        }
+        /* Estilo que será aplicado ao entrar na coluna */
+        .drag-over{
+            background-color: #51b9ff;
+        }
+    </style>
+ </head>
+ <body>
+    <h2>Kanban</h2>
+    <div class="divKanban">
+        <div class="colunas" id="aFazer">
+            <h3>A fazer</h3>
+            <div class="card" draggable="true" id="card-1">
+                Criar código SQL
+           </div>
+ 
+           <div class="card" draggable="true" id="card-2">
+                Atualizar documentação
+           </div>
+ 
+        </div>
+ 
+        <div class="colunas" id="fazendo">
+            <h3>Fazendo</h3>
+            <div class="card" draggable="true" id="card-3">
+                Modelar entidades BD
+            </div>
+       
+ 
+        </div>
+        <div class="colunas" id="concluido">
+            <h3>Concluido</h3>
+            <div>
+    </div>
+ 
+    <script>
+        //Buscar todos os elementos da classe card
+        const cards = document.querySelectorAll('.card')
+        //Buscar todas as coluna (a fazer, fazendo, concluido)
+        const colunas = document.querySelectorAll('.colunas')
+ 
+        //Laço for each para aplicar o evento em todos os cards
+        cards.forEach(cadaCard => {
+            //Adiconar o evento que monitora o inicio do drag
+            cadaCard.addEventListener('dragstart', (e) =>{
+                //Armazenar o ID do card com dataTransfer
+                e.dataTransfer.setData('text/plain', cadaCard.id);
+                //Adicionar a classe CSS com transparência
+                cadaCard.classList.add('dragging');
+            })
+            //Adicionar o evento que monitora o fim do arrastar
+            cadaCard.addEventListener('dragend', () => {
+                //Remove a classe CSS
+                cadaCard.classList.remove('dragging');
+            })
+        })
+        //Laço for each para as colunas (onde será solto)
+        colunas.forEach(cadaColuna =>{
+            //Obrigatório: por padrão o navegador impede
+            //que elementos sejam soltos dentro de outros
+            //Para desativar, vamos usa o preventDefault()
+            cadaColuna.addEventListener('dragover', (e) =>{
+                //Evento quando o elemento está sobre uma área
+                //que pode ser "solto"
+                e.preventDefault();
+                //Altera a cor do background da coluna
+                cadaColuna.classList.add('drag-over')
+            })
+            //Evento quando o card sair da coluna (dragleave)
+            cadaColuna.addEventListener('dragleave', () =>{
+                cadaColuna.classList.remove('drag-over')
+            })
+ 
+            //Evento que é chamado quando o botão do mouse é solto
+            cadaColuna.addEventListener('drop', (e) =>{
+                e.preventDefault();
+                //Remove a classe CSS
+                cadaColuna.classList.remove('drag-over')
+                //Recuperar o ID do card
+                const cardID = e.dataTransfer.getData('text/plain')
+                const elementoCard = document.getElementById(cardID)
+                //Aicionar o card no final da coluna
+                cadaColuna.appendChild(elementoCard)
+            })
+        })
+ 
+    </script>
+ 
+ 
+ </body>
+ </html>

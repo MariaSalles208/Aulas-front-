@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula Flexbox </title>
+    <style>
+        .conteudo-flex{
+            background-color: #2a5f44;
+            padding: 20px;
+            display: flex;
+            height: 300px;
+            /*Testes*/
+            flex-direction: row;
+            /* flex-direction: column;   Deixa em colunas deitadinhas*/
+            justify-content: center;   /*Deixa centralizado*/
+            justify-content: space-evenly;  /*deixa espaços iguais*/
+            justify-content: space-between;  /*deixa os da ponta na margem*/
+            /*Alinhamento vertical*/
+            align-items: center;  /*Deixa no centro tipo plaquinhas*/
+            align-items: flex-end;  /*Deixa no fim da tela*/
+            /*Quebra de linha - width*/
+            flex-wrap: wrap;
+
+        }
+        .item-flex{
+            background-color: blueviolet;
+            padding: 20px;
+            font-size: 28px;
+            text-align: center;
+            margin: 10px;
+        }
+        .item1{
+            flex-grow: 1;
+        }
+        .item10{
+            flex-grow: 10;
+        }
+    </style>
+</head>
+<body>
+    <div class = "conteudo-flex">
+        <div class="item-flex item1">Conteudo 1</div>
+        <div class="item-flex item10">Conteudo 2</div>
+        <div class="item-flex item1">Conteudo 3</div>
+    </div> 
+    
+</body>
+</html>
